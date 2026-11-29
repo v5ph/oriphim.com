@@ -461,48 +461,78 @@
   <section class="chapter chapter-how" id="how" aria-labelledby="how-title">
     <div class="eyebrow">How it works</div>
     <h2 id="how-title">Nothing runs until you say so.</h2>
-    <figure class="cli-demo" aria-label="An illustrative session in the Ori terminal: Ori reads a paper and drafts a brief, you sign that exact revision, it runs on your Mac and lists every check with its outcome.">
-      <div class="cli-bar" aria-hidden="true"><i></i><i></i><i></i><span>ori &middot; illustrative example</span></div>
+    <figure class="cli-demo" aria-label="An Ori terminal session, shortened from a real run. You ask when xenon makes a reactor restart impossible. Ori writes the plan, you add two more fluxes in plain words and say run it. Ori builds and runs the project while the Sceptic sets pass/fail checks and reviews the results, then Ori answers with the restart windows, how it checked them, and the limits.">
+      <div class="cli-bar" aria-hidden="true"><i></i><i></i><i></i><span>ori &middot; shortened from a real run</span></div>
       <div class="tui">
         <div class="tui-log can-up" role="region" aria-label="Terminal output, scrollable" tabindex="0">
           <div class="tui-in">
           <div class="t-head ln" data-id="head"><pre class="t-logo" aria-hidden="true">█▀█ █▀█ █
-█▄█ █▀▄ █</pre><div class="t-meta"><span class="t-muted">0.1.0a1</span><span class="t-link">~/research/stability</span><span class="t-muted">user@lab.acme</span></div></div>
+█▄█ █▀▄ █</pre><div class="t-meta"><span class="t-muted">0.1.0a2</span><span class="t-link">~/research/xenon</span><span class="t-muted">user@lab.acme</span></div></div>
           <div class="t-hint ln" data-id="hint">Fit this data and tell me how sure you really are.</div>
-          <div class="t-you ln" data-id="you1"><span class="t-accent">&rsaquo;</span> Check the critical Reynolds number in @orszag-1971.pdf</div>
-          <div class="t-op ln" data-id="op1"><span class="t-subtle">&#9151;</span>  Attached orszag-1971.pdf</div>
-          <div class="t-op ln" data-id="op2"><span class="t-subtle">&#9151;</span>  Drafting the brief &middot; Oriphim model</div>
-          <div class="t-ori ln" data-id="brief1"><div class="t-first"><span class="t-accent t-b">&#9679;</span> <b>Plane Poiseuille critical Reynolds number</b><span class="t-muted">  revision 1 &middot; unsigned draft</span></div><div class="t-line">Find the critical Reynolds number of plane Poiseuille flow and compare it with the printed 5772.22.</div><div class="t-op t-in"><span class="t-subtle">&#9151;</span>  <span class="t-muted">/brief shows every field. Say what to change, or sign this exact revision with /approve NAME.</span></div></div>
-          <div class="t-ori ln" data-id="claims"><div class="t-first"><span class="t-accent t-b">&#9679;</span> <b>claims in the paper (2 kept): orszag-1971.pdf:</b></div><pre class="t-pre t-full"><span class="t-muted">  id  value    origin       reach</span>
-  c1  5772.22  computation  runnable (compute)
-  c2  0.264    computation  runnable (compute)</pre><pre class="t-pre t-compact"><span class="t-muted">  id  value    reach</span>
-  c1  5772.22  runnable (compute)
-  c2  0.264    runnable (compute)</pre><div class="t-op t-in"><span class="t-subtle">&#9151;</span>  <span class="t-muted">main claim: c1</span></div></div>
-          <div class="t-you ln" data-id="you2"><span class="t-accent">&rsaquo;</span> <span class="t-cmd">/approve</span> user.acme</div>
-          <div class="t-ori ln" data-id="brief2"><div class="t-first"><span class="t-accent t-b">&#9679;</span> <b>Plane Poiseuille critical Reynolds number</b><span class="t-muted">  revision 1 &middot; signed by user.acme</span></div><div class="t-line">Find the critical Reynolds number of plane Poiseuille flow and compare it with the printed 5772.22.</div><div class="t-op t-in"><span class="t-subtle">&#9151;</span>  <span class="t-muted">/brief shows every field. /run executes it on this Mac.</span></div></div>
-          <div class="t-you ln" data-id="you3"><span class="t-accent">&rsaquo;</span> <span class="t-cmd">/run</span></div>
-          <div class="t-op ln" data-id="op3"><span class="t-subtle">&#9151;</span>  Running the experiment &middot; on this Mac</div>
-          <div class="t-ori ln" data-id="assess"><div class="t-first"><span class="t-accent t-b">&#9679;</span> Evidence assessment: inconclusive. Numerical credibility: verified.</div><div class="t-line">No fixed decision criteria connect these checks to the hypothesis.</div><div class="t-line">No verified conclusion about the hypothesis follows from this record.</div></div>
-          <div class="t-ori ln" data-id="result"><div class="t-first"><span class="t-accent t-b">&#9679;</span> <b>Run complete</b><span class="t-muted">  on this Mac</span></div><pre class="t-pre"><span class="t-ok">&check;</span> <span class="t-muted">verification</span>  finite_solution  <span class="t-ok">pass</span>
-<span class="t-ok">&check;</span> <span class="t-muted">verification</span>  determinism      <span class="t-ok">pass</span>
-<span class="t-ok">&check;</span> <span class="t-muted">verification</span>  ladder:re_c      <span class="t-ok">pass</span>
-<span class="t-ok">&check;</span> <span class="t-muted">verification</span>  sensitivity      <span class="t-ok">pass</span>
-<span class="t-ok">&check;</span> <span class="t-muted">verification</span>  units            <span class="t-ok">pass</span>
-<span class="t-ok">&check;</span> <span class="t-muted">verification</span>  reproduces:re_c  <span class="t-ok">pass</span></pre><div class="t-line t-muted">No reference data was available. This report makes no claim about agreement with reality.</div><div class="t-op t-in"><span class="t-subtle">&#9151;</span>  <span class="t-muted">ask about the results &middot; /report &middot; /open</span></div></div>
-          <div class="t-hint t-after ln" data-id="suggest">Push this parameter until the result breaks.</div>
+
+          <div class="t-you ln" data-id="you1"><span class="t-accent">&rsaquo;</span> After a reactor shutdown, when does xenon make a restart impossible? Excess reactivity 3000 to 5000 pcm.</div>
+          <div class="t-op ln" data-id="p1"><span class="t-subtle">&#9151;</span>  Project after-reactor-shutdown-when &middot; ~/Documents/ORIPHIM/after-reactor-shutdown-when</div>
+          <div class="t-op t-grp ln" data-id="g1" data-verb="ori"><span class="t-subtle">&#9151;</span>  <span class="t-g">ori 6: · conversation, · ran ls -la; git log --oneline | head; python3 --version; python3 -c "import numpy, scipy, matplotlib; pr, …</span></div>
+          <div class="t-op ln" data-id="c1"><span class="t-subtle">&#9151;</span>  Add PLAN.md: point kinetics (Keepin 6-group), I/Xe + temperature feedback, restart-window definitions and stated PWR assumptions</div>
+          <div class="t-op ln" data-id="c2"><span class="t-subtle">&#9151;</span>  Conversation: After a reactor shutdown, when does xenon make a restart impossible? Exc</div>
+          <div class="t-op ln" data-id="p2"><span class="t-subtle">&#9151;</span>  Project xenon-restart-window &middot; ~/Documents/ORIPHIM/xenon-restart-window</div>
+          <div class="t-ori ln" data-id="ori1">
+            <div class="t-first"><span class="t-accent t-b">&#9679;</span> I've written the experiment up in <span class="t-accent">PLAN.md</span>. Nothing has been built or run yet.</div>
+            <div class="t-line t-sp"><b>Model.</b> Six-group point kinetics with U-235 constants, coupled to iodine-135 and xenon-135 with temperature feedback. Full power to equilibrium, a scram, then xenon followed for 72 hours.</div>
+            <div class="t-line t-sp"><b>Restart window.</b> Restarts tried at times after shutdown, to find when xenon outweighs 3000 to 5000 pcm of excess reactivity.</div>
+            <div class="t-line t-sp"><b>One assumption decides the answer:</b> the neutron flux. I'll use 3e13 n/cm²s and say so in the results.</div>
+            <div class="t-line t-muted">PLAN.md is updated. Say “run it” when you're ready.</div>
+            <div class="t-op t-in"><span class="t-subtle">&#9151;</span>  <span class="t-muted">~/Documents/ORIPHIM/xenon-restart-window</span></div>
+          </div>
+
+          <div class="t-you ln" data-id="you2"><span class="t-accent">&rsaquo;</span> Also try 1e13 and 5e13, so I can see how much flux matters.</div>
+          <div class="t-op t-grp ln" data-id="g2" data-verb="ori"><span class="t-subtle">&#9151;</span>  <span class="t-g">ori · conversation, · read PLAN.md, · edited PLAN.md</span></div>
+          <div class="t-op ln" data-id="c3"><span class="t-subtle">&#9151;</span>  Conversation: Also try 1e13 and 5e13, so I can see how much flux matters.</div>
+          <div class="t-ori ln" data-id="ori2">
+            <div class="t-first"><span class="t-accent t-b">&#9679;</span> Done. <span class="t-accent">PLAN.md</span> now runs xenon and the restart window at 1e13, 3e13 and 5e13 n/cm²s, so you'll see how much the answer depends on flux.</div>
+            <div class="t-line t-muted">PLAN.md is updated. Say “run it” when you're ready.</div>
+            <div class="t-op t-in"><span class="t-subtle">&#9151;</span>  <span class="t-muted">~/Documents/ORIPHIM/xenon-restart-window</span></div>
+          </div>
+
+          <div class="t-you ln" data-id="you3"><span class="t-accent">&rsaquo;</span> Looks good, run it</div>
+          <div class="t-op ln" data-id="r1"><span class="t-subtle">&#9151;</span>  Working on the project &middot; claude-opus-5-5</div>
+          <div class="t-op ln" data-id="r2"><span class="t-subtle">&#9151;</span>  This run keeps going if you quit Ori or close the window; you'll get a notification when it's done</div>
+          <div class="t-op t-grp ln" data-id="g3" data-verb="ori"><span class="t-subtle">&#9151;</span>  <span class="t-g">ori 13: · build and run, · ran mkdir -p src/pkxe tests results notes data &amp;&amp; cat &gt; pyproject.toml &lt;&lt;'EOF' [project] name = "pkxe" v, …</span></div>
+          <div class="t-op ln" data-id="c4"><span class="t-subtle">&#9151;</span>  Build model: 6-group point kinetics (Part A, verified vs expm/inhour), coupled I/Xe + temperature feedback with integral FP control, scram, dynamic restart with period-limited withdrawal; run.py with --size; unit tests (9 pass)</div>
+          <div class="t-op t-grp ln" data-id="g4" data-verb="sceptic"><span class="t-subtle">&#9151;</span>  <span class="t-g">sceptic 16: · Set pass/fail checks pre-run, · read PLAN.md, · read src/pkxe/constants.py, · read run.py, …</span></div>
+          <div class="t-op ln" data-id="a1"><span class="t-subtle">&#9151;</span>  attempt 1/3: CSV writer takes field names from the first (sub-prompt-critical) row; prompt-critical rows add a 'prompt_period_estimate' key, so DictWriter raises. → Always set prompt_period_estimate (NaN for ρ&lt;β) so every Part A row has the same keys.</div>
+          <div class="t-op t-grp ln" data-id="g5" data-verb="ori"><span class="t-subtle">&#9151;</span>  <span class="t-g">ori 4: · edited src/pkxe/kinetics.py, · ran time .venv/bin/python run.py --size small, · ran time .venv/bin/python run.py --size full, …</span></div>
+          <div class="t-op t-grp ln" data-id="g6" data-verb="sceptic"><span class="t-subtle">&#9151;</span>  <span class="t-g">sceptic 15: · Review results, write LIMITS.md, · ran cat PLAN.md &amp;&amp; ls src/pkxe results tests/checks notes &amp;&amp; wc -l src/pkxe/*.py run.py, …</span></div>
+          <div class="t-op t-grp ln" data-id="g7" data-verb="ori"><span class="t-subtle">&#9151;</span>  <span class="t-g">ori 4: · read results/partC_restart_window.png, · read results/partA_power_each_step.png, · wrote README.md, …</span></div>
+          <div class="t-op ln" data-id="c5"><span class="t-subtle">&#9151;</span>  Full run results (A: 15 steps; B: xenon at 3 fluxes; C: static dead time + 999 dynamic restarts), Sceptic checks (48 pass) and review/LIMITS.md, README with answer-first summary</div>
+          <div class="t-op ln" data-id="c6"><span class="t-subtle">&#9151;</span>  Report the result</div>
+          <div class="t-ori ln" data-id="ori3">
+            <div class="t-first"><span class="t-accent t-b">&#9679;</span> At the base flux, 3e13 n/cm²s (an assumption), xenon worth goes from −2156 pcm at equilibrium to a peak of −4100 pcm 8.4 h after shutdown. A restart is impossible:</div>
+            <pre class="t-pre t-sp"><span class="t-muted">Excess reactivity  Restart impossible</span>
+3000 pcm           1.7–19.7 h
+3250 pcm           2.4–17.9 h
+3500 pcm           3.2–15.9 h
+3750 pcm           4.3–13.8 h
+4000 pcm           6.1–11.0 h
+4250–5000 pcm      never</pre>
+            <div class="t-line t-sp">The answer depends strongly on flux. At 1e13 there is no dead time anywhere in the range; at 5e13 every value has one.</div>
+            <div class="t-bul t-sp"><span class="t-muted">• </span>Dead times come from root finding, confirmed by an independent Bateman calculation (6.0828 vs 6.0833 h).</div>
+            <div class="t-bul"><span class="t-muted">• </span>Of 999 simulated restarts, 976 agree with the static margin. The 23 that don't are all near the edges, and the Sceptic verified each one.</div>
+            <div class="t-bul"><span class="t-muted">• </span>All 48 Sceptic checks and 9 unit tests pass. One check failed at first because of its own sign convention; the Sceptic fixed it without loosening any tolerance.</div>
+            <div class="t-line t-muted">Write it up? Say “write it up” for a report, or “write it as a paper”.</div>
+            <div class="t-line t-warn t-sp">Limits</div>
+            <div class="t-lim"><span>· </span>Flux (strictly σ_X·φ0) is assumed; it decides whether there is a dead time at all in 3000–5000 pcm.</div>
+            <div class="t-lim"><span>· </span>One-group, infinite-medium worth formula: no spatial xenon effects or oscillations.</div>
+            <div class="t-lim"><span>· </span>ρ_ex = 3000 pcm at 3e13, and 3000/3250 at 5e13, cannot hold full power with equilibrium xenon; their dead times are hypothetical.</div>
+            <div class="t-more">+3 more in LIMITS.md</div>
+            <div class="t-op t-in"><span class="t-subtle">&#9151;</span>  <span class="t-muted">~/Documents/ORIPHIM/xenon-restart-window</span></div>
+          </div>
           </div>
         </div>
         <div class="tui-dock" aria-hidden="true">
-          <div class="t-work">
-            <div class="t-frame" data-id="b1"><div class="t-pre t-full"><span class="t-accent t-ring">&#9716;</span> <b>reading</b>  <span class="t-subtle">&#9675; domain  &#9675; thesis  &#9675; claims  &#9675; writing  &#9675; checks</span></div><div class="t-pre t-compact"><span class="t-accent t-ring">&#9716;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&#9675;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&#9675;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&#9675;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&#9675;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&#9675;</span>  <b>reading</b></div><div class="t-pre">reading orszag-1971.pdf (1.1 MB)  <span class="t-muted">3s &middot; esc to stop</span></div></div>
-            <div class="t-frame" data-id="b2"><div class="t-pre t-full"><span class="t-ok">&check;</span> <span class="t-muted">reading</span>  <span class="t-ok">&check;</span> <span class="t-muted">domain</span>  <span class="t-subtle">&ndash; thesis</span>  <span class="t-accent t-ring">&#9716;</span> <b>claims</b>  <span class="t-subtle">&#9675; writing  &#9675; checks</span></div><div class="t-pre t-compact"><span class="t-ok">&check;</span><span class="t-subtle">&#9472;</span><span class="t-ok">&check;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&ndash;</span><span class="t-subtle">&#9472;</span><span class="t-accent t-ring">&#9716;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&#9675;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&#9675;</span>  <b>claims</b></div><div class="t-pre">2 sub-claim(s) kept  <span class="t-muted">9s &middot; ~5.8k tokens &middot; esc to stop</span></div></div>
-            <div class="t-frame" data-id="b3"><div class="t-pre t-full"><span class="t-ok">&check;</span> <span class="t-muted">reading</span>  <span class="t-ok">&check;</span> <span class="t-muted">domain</span>  <span class="t-subtle">&ndash; thesis</span>  <span class="t-ok">&check;</span> <span class="t-muted">claims</span>  <span class="t-accent t-ring">&#9716;</span> <b>writing</b>  <span class="t-subtle">&#9675; checks</span></div><div class="t-pre t-compact"><span class="t-ok">&check;</span><span class="t-subtle">&#9472;</span><span class="t-ok">&check;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&ndash;</span><span class="t-subtle">&#9472;</span><span class="t-ok">&check;</span><span class="t-subtle">&#9472;</span><span class="t-accent t-ring">&#9716;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&#9675;</span>  <b>writing</b></div><div class="t-pre">writing the brief  <span class="t-muted">14s &middot; ~9.4k tokens &middot; esc to stop</span></div></div>
-            <div class="t-frame" data-id="r1"><div class="t-pre t-full"><span class="t-ok">&#9679;</span> <span class="t-muted">preflight</span> <span class="t-subtle">&#9472;&#9472;</span> <span class="t-accent t-ring">&#9716;</span> <b>solve</b> <span class="t-subtle">&#9472;&#9472; &#9675; parse &#9472;&#9472; &#9675; adapt &#9472;&#9472; &#9675; checks &#9472;&#9472; &#9675; report</span></div><div class="t-pre t-compact"><span class="t-ok">&#9679;</span><span class="t-subtle">&#9472;</span><span class="t-accent t-ring">&#9716;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&#9675;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&#9675;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&#9675;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&#9675;</span>  <b>solve</b></div><div class="t-pre"><span class="t-accent">⣝⣕⣀⣐⣇⣥⣀</span><span class="t-subtle">⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀</span>  <span class="t-muted">4s &middot; esc to stop</span></div></div>
-            <div class="t-frame" data-id="r2"><div class="t-pre t-full"><span class="t-ok">&#9679;</span> <span class="t-muted">preflight</span> <span class="t-subtle">&#9472;&#9472;</span> <span class="t-ok">&#9679;</span> <span class="t-muted">solve</span> <span class="t-subtle">&#9472;&#9472;</span> <span class="t-ok">&#9679;</span> <span class="t-muted">parse</span> <span class="t-subtle">&#9472;&#9472;</span> <span class="t-ok">&#9679;</span> <span class="t-muted">adapt</span> <span class="t-subtle">&#9472;&#9472;</span> <span class="t-accent t-ring">&#9716;</span> <b>checks</b> <span class="t-subtle">&#9472;&#9472; &#9675; report</span></div><div class="t-pre t-compact"><span class="t-ok">&#9679;</span><span class="t-subtle">&#9472;</span><span class="t-ok">&#9679;</span><span class="t-subtle">&#9472;</span><span class="t-ok">&#9679;</span><span class="t-subtle">&#9472;</span><span class="t-ok">&#9679;</span><span class="t-subtle">&#9472;</span><span class="t-accent t-ring">&#9716;</span><span class="t-subtle">&#9472;</span><span class="t-subtle">&#9675;</span>  <b>checks</b></div><div class="t-pre"><span class="t-accent">⣁⣔⣹⣄⣔⣏⣠⣐⣏⣠⣐⣇⣁⣄⣆⣁⣄⣒⣡⣠⣐⣹⣠⣐⣱</span><span class="t-subtle">⣀⣀⣀⣀⣀⣀⣀</span>  <span class="t-muted">checking ladder &middot; 9s &middot; esc to stop</span></div></div>
-            <div class="t-frame t-final" data-id="done"><div class="t-pre t-full"><span class="t-ok">&#9679;</span> <span class="t-muted">preflight</span> <span class="t-subtle">&#9472;&#9472;</span> <span class="t-ok">&#9679;</span> <span class="t-muted">solve</span> <span class="t-subtle">&#9472;&#9472;</span> <span class="t-ok">&#9679;</span> <span class="t-muted">parse</span> <span class="t-subtle">&#9472;&#9472;</span> <span class="t-ok">&#9679;</span> <span class="t-muted">adapt</span> <span class="t-subtle">&#9472;&#9472;</span> <span class="t-ok">&#9679;</span> <span class="t-muted">checks</span> <span class="t-subtle">&#9472;&#9472;</span> <span class="t-ok">&#9679;</span> <span class="t-muted">report</span></div><div class="t-pre t-compact"><span class="t-ok">&#9679;</span><span class="t-subtle">&#9472;</span><span class="t-ok">&#9679;</span><span class="t-subtle">&#9472;</span><span class="t-ok">&#9679;</span><span class="t-subtle">&#9472;</span><span class="t-ok">&#9679;</span><span class="t-subtle">&#9472;</span><span class="t-ok">&#9679;</span><span class="t-subtle">&#9472;</span><span class="t-ok">&#9679;</span></div><div class="t-pre"><span class="t-ok">⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿  done</span>  <span class="t-muted">11s</span></div></div>
-          </div>
+          <div class="t-work"><div class="t-wline"><span class="t-accent t-spin">⠀⠀⠀⠰⠰⠰</span> <span class="t-phrase"><span class="t-accent"></span><span class="t-bright"></span><span class="t-accent"></span></span><span class="t-accent">…</span><span class="t-muted t-det"></span></div></div>
           <div class="t-box"><span class="t-accent">&rsaquo;</span> <span class="t-typed"></span><span class="t-caret"></span></div>
-          <div class="t-status"><span class="t-muted t-s-left"><span class="t-s-idle">? for shortcuts</span><span class="t-s-type" hidden>ctrl+j for a new line</span><span class="t-s-work" hidden>esc to stop</span><span class="t-s-review" hidden>reviewing earlier output &middot; end returns to the latest</span><span class="t-s-fresh" hidden>&#9660; new output below &middot; end returns to the latest</span></span><span class="t-subtle t-s-right">stability<span class="t-s-run"> &middot; plane-poiseuille-critical-reynolds-number r1</span> &middot; Oriphim model</span></div>
+          <div class="t-status"><span class="t-muted t-s-left"><span class="t-s-idle">? for shortcuts</span><span class="t-s-type" hidden>ctrl+j for a new line</span><span class="t-s-work" hidden>esc to stop</span><span class="t-s-review" hidden>reviewing earlier output &middot; end returns to the latest</span><span class="t-s-fresh" hidden>&#9660; new output below &middot; end returns to the latest</span></span><span class="t-subtle t-s-right">xenon &middot; claude-opus-5-5</span></div>
         </div>
       </div>
     </figure>
@@ -512,7 +542,7 @@
       <li><b>Run it</b><span>Say "run it". Ori and its agents build and run the project on your machine.</span></li>
       <li><b>Check it</b><span>The Sceptic sets its checks before the run and reviews the work after. Anything Ori can't stand behind goes in the limits file.</span></li>
     </ol>
-    <p class="fine-print">Example shown for illustration. Scroll the terminal to read the whole session.</p>
+    <p class="fine-print">Shortened from a real Ori run on a test problem it was never tuned on, about 20 minutes on a Mac. The two planning turns are reconstructed; the run and every number are Ori's. Scroll the terminal to read the whole session.</p>
   </section>
 
   <section class="chapter chapter-limits" aria-labelledby="limits-title">
