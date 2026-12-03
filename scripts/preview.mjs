@@ -40,7 +40,8 @@ const redirects = new Map([
   ["/pricing.html", "/pricing"],
   ["/download.html", "/download"],
   ["/sign-in.html", "/sign-in"],
-  ["/sign-up.html", "/sign-up"]
+  ["/sign-up.html", "/sign-up"],
+  ["/analytics.html", "/analytics"]
 ]);
 
 const exists = async (path) => {
