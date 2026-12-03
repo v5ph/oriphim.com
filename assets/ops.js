@@ -250,7 +250,7 @@
 
   function tile(n, title, sub, hot) {
     var t = el("div", "ops-tile");
-    t.appendChild(el("div", "n" + (hot && n ? " hot" : ""), n));
+    t.appendChild(el("div", "n" + (hot && typeof n === "number" && n > 0 ? " hot" : ""), n));
     t.appendChild(el("div", "t", title));
     t.appendChild(el("div", "s", sub));
     return t;
@@ -288,8 +288,11 @@
       var run = latest[a.key];
       var st = agentState(a, run);
       var row = el("div", "ops-row ops-agent");
-      row.appendChild(el("div", "name", a.name));
-      row.appendChild(el("span", "ops-badge " + st.cls, st.label));
+      // Name and status share the first column, so a long status never runs into the summary.
+      var who = el("div", "who");
+      who.appendChild(el("div", "name", a.name));
+      who.appendChild(el("span", "ops-badge " + st.cls, st.label));
+      row.appendChild(who);
       var text = run && run.summary ? run.summary : a.description;
       var sum = el("div", "sum", text);
       row.appendChild(sum);
