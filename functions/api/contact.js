@@ -20,12 +20,12 @@ const MAX_BODY_BYTES = 10_000;
 const MAX_TURNSTILE_TOKEN = 2048;
 // Must match the action the contact page passes to the Turnstile widget (assets/contact.js).
 const TURNSTILE_ACTION = 'contact';
-const LIMITS = { name: 120, email: 254, company: 160, role: 60, raised: 60, next: 60, interest: 60, description: 1500 };
+const LIMITS = { name: 120, email: 254, company: 160, role: 60, raised: 60, next: 60, interest: 60, work: 60, description: 1500 };
 const REQUIRED = ['name', 'email', 'company', 'role', 'interest', 'description'];
 // Order and labels of the lines in the notification email.
 const LABELS = [
   ['name', 'Name'], ['email', 'Email'], ['company', 'Organisation'], ['role', 'You are'],
-  ['raised', 'Raised so far'], ['next', 'Coming up'], ['interest', 'Interested in']
+  ['raised', 'Raised so far'], ['next', 'Coming up'], ['interest', 'Interested in'], ['work', 'Wants from us']
 ];
 
 const json = (status, body) => new Response(JSON.stringify(body), {

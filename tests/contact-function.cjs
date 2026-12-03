@@ -97,6 +97,13 @@ const post = (body, { origin = 'https://oriphim.com', raw } = {}) => new Request
     assert.match(confirm.text, /^Hi Ada,/);
     assert.match(confirm.text, /calendar\.app\.google\/abc/);
     assert.equal(calls.filter(c => c.url.includes('resend.com')).every(c => c.init.headers.Authorization === 'Bearer re_test'), true);
+    assert.equal(notice.text.includes('Wants from us'), false, 'No Partner line when the question was not asked');
+
+    // Partner: what they want from us reaches the notification, so the price can be set on the call.
+    reset();
+    await onRequestPost({ request: post({ ...application, interest: 'Partner: ongoing work with us', work: 'Work for a raise, grant or build', turnstile: 'good' }), env });
+    assert.equal(emails()[0].subject, 'Partner: ongoing work with us: Analytical Engines Lab');
+    assert.match(emails()[0].text, /Interested in: Partner: ongoing work with us\nWants from us: Work for a raise, grant or build\n/);
 
     // Without Turnstile configured, the team is notified but no confirmation goes to the typed address.
     reset();
