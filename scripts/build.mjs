@@ -22,6 +22,7 @@ const entries = [
   "sign-in.html",
   "sign-up.html",
   "account.html",
+  "analytics.html",
   "account/complete.html",
   "auth/terminal.html",
   "install.sh",
