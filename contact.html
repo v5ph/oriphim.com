@@ -90,11 +90,18 @@
         <label for="contact-interest">Interested in<select id="contact-interest" name="interest" required>
           <option value="" disabled selected>Choose one</option>
           <option>My first Groundwork</option>
-          <option>Partner: ongoing checks</option>
+          <option>Partner: ongoing work with us</option>
           <option>Team: Ori for my company</option>
           <option>Checking someone else&rsquo;s work</option>
         </select></label>
       </div>
+      <label for="contact-work" data-show-when="interest=Partner: ongoing work with us" hidden>What would you want from us?<select id="contact-work" name="work" disabled>
+        <option value="" selected>Choose one (optional)</option>
+        <option>Regular checks on our model</option>
+        <option>Work for a raise, grant or build</option>
+        <option>Ori set up for our team</option>
+        <option>Something else</option>
+      </select></label>
       <label for="contact-brief">What are you working on, and what question does it rest on?<textarea id="contact-brief" name="description" required maxlength="1500" rows="3" placeholder="Your model, your notes, or the paper you're building on, and the result you need to rely on. A sentence is enough."></textarea></label>
       <div class="contact-hp" aria-hidden="true"><label>Leave this field empty<input name="hp_extra" tabindex="-1" autocomplete="off"></label></div>
       <div class="contact-turnstile" data-turnstile></div>
@@ -110,12 +117,14 @@
 <script>
 // /contact?interest=team (or partner, groundwork) arrives with that choice already made.
 (function () {
-  var wanted = { team: "Team: Ori for my company", partner: "Partner: ongoing checks", groundwork: "My first Groundwork" }[new URLSearchParams(location.search).get("interest")];
+  var wanted = { team: "Team: Ori for my company", partner: "Partner: ongoing work with us", groundwork: "My first Groundwork" }[new URLSearchParams(location.search).get("interest")];
   var select = document.getElementById("contact-interest");
   if (!wanted || !select) return;
   for (var i = 0; i < select.options.length; i++) {
     if (select.options[i].text === wanted) { select.selectedIndex = i; break; }
   }
+  // Let the form show the questions that depend on this choice (Partner's "What would you want from us?").
+  select.dispatchEvent(new Event("change", { bubbles: true }));
 })();
 </script>
 <script src="/assets/supabase-js.js"></script>

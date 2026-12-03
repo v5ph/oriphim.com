@@ -8,5 +8,5 @@ window.oriphimContact = {
   // If sending fails, the visitor's email app opens, addressed here, with the form filled in.
   email: 'hello@oriphim.com',
   // Field order and labels in that fallback email body.
-  contactQuestions: { company: 'Organisation', role: 'You are', raised: 'Raised so far', next: 'Coming up', interest: 'Interested in', description: 'Work and question' }
+  contactQuestions: { company: 'Organisation', role: 'You are', raised: 'Raised so far', next: 'Coming up', interest: 'Interested in', work: 'Wants from us', description: 'Work and question' }
 };
