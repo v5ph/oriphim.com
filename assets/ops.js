@@ -104,7 +104,11 @@
           window.history.replaceState(null, "", window.location.pathname);
         }
         // This browser belongs to the admin: leave its own page views out of the counts.
-        try { window.localStorage.setItem("oriphim.ops.self", "1"); } catch (e) {}
+        // and let the footer's copyright line link here (assets/admin-link.js).
+        try {
+          window.localStorage.setItem("oriphim.ops.self", "1");
+          window.localStorage.setItem("oriphim.ops.admin", session.user.id);
+        } catch (e) {}
         $("ops").hidden = false;
         wire();
         load();
