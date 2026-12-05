@@ -219,6 +219,13 @@
 
   function openTodos(d) { return d.todos.filter(function (t) { return !t.done_at; }); }
   function dueNow(t) { return t.due_on && t.due_on <= dayKey(new Date()); }
+  // A reply waiting = an open "reply-<company>" todo that is due. The reply watcher adds one
+  // within the hour of a reply, and the 4 a.m. agent closes it once Phil's answer is in Sent.
+  function repliesWaiting(d) {
+    return openTodos(d).filter(function (t) {
+      return t.dedupe_key && t.dedupe_key.indexOf("reply-") === 0 && dueNow(t);
+    }).length;
+  }
 
   function renderHead(d) {
     var now = new Date();
@@ -228,7 +235,7 @@
 
     var p = d.pipe || {};
     var parts = [];
-    var replies = num(p.replies_waiting);
+    var replies = repliesWaiting(d);
     var drafts = num(p.drafts_to_send);
     var due = openTodos(d).filter(dueNow).length;
     if (replies) parts.push("answer " + plural(replies, "reply", "replies"));
@@ -238,13 +245,14 @@
       ? "Today: " + parts.join(", ").replace(/, ([^,]*)$/, " and $1") + "."
       : "Nothing needs you right now.";
 
-    var outreach = latestRuns(d.runs).outreach;
-    var known = d.agents.some(function (a) { return a.key === "outreach" && a.built; });
-    if (known && outreach && agentState({ built: true }, outreach).label === "late") {
-      sentence += " The outreach agent is late reporting.";
-    } else if (known && !outreach) {
-      sentence += " The outreach agent hasn't reported yet.";
-    }
+    var latest = latestRuns(d.runs);
+    var built = d.agents.filter(function (a) { return a.built; });
+    var late = built.filter(function (a) {
+      return latest[a.key] && agentState(a, latest[a.key]).label === "late";
+    }).map(function (a) { return a.name; });
+    var silent = built.filter(function (a) { return !latest[a.key]; }).map(function (a) { return a.name; });
+    if (late.length) sentence += " Late reporting: " + late.join(", ") + ".";
+    else if (silent.length) sentence += " Not reported yet: " + silent.join(", ") + ".";
     $("todaySub").textContent = sentence;
   }
 
@@ -262,8 +270,8 @@
     var open = openTodos(d);
     var due = open.filter(dueNow).length;
     var box = clear($("tiles"));
-    box.appendChild(tile(p ? num(p.replies_waiting) : "–", "Replies waiting",
-      p ? (num(p.replies_waiting) ? "answer drafts in Gmail" : "none right now") : "no report yet", true));
+    var replies = repliesWaiting(d);
+    box.appendChild(tile(replies, "Replies waiting", replies ? "drafts ready in Gmail" : "none right now", true));
     box.appendChild(tile(p ? num(p.drafts_to_send) : "–", "Drafts to send",
       p ? "as of " + when(p.at) : "no report yet"));
     box.appendChild(tile(num(tr.today), "Visits today", plural(num(tr.week), "visit") + " this week"));
