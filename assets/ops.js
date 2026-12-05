@@ -549,7 +549,67 @@
   }
 
   var STATUSES = ["draft", "sent", "signed", "paid", "void"];
-  var STATUS_CLASS = { draft: "is-warn", sent: "ops-soft", signed: "is-ok", paid: "is-ok", void: "is-off" };
+  // An experiment plan: approved (with a cap) -> running (the delivery agent's study) ->
+  // ready (report, hand-check sheet and email draft wait for you) -> sent.
+  var PLAN_STATUSES = ["draft", "approved", "running", "ready", "sent", "void"];
+  var STATUS_CLASS = {
+    draft: "is-warn", approved: "ops-soft", running: "ops-soft", ready: "is-warn",
+    sent: "ops-soft", signed: "is-ok", paid: "is-ok", void: "is-off"
+  };
+  var DEFAULT_CAP = 15;
+
+  function setDocStatus(doc, fields) {
+    fields.updated_at = new Date().toISOString();
+    sb.from("ops_documents").update(fields).eq("id", doc.id)
+      .then(function (r) { if (r.error) showProblem("Couldn't change that status: " + r.error.message); load(); });
+  }
+
+  // Running a plan spends your API credit, so it starts only from here, with a cap you set.
+  function approve(doc, capText) {
+    var cap = Number(capText);
+    if (!(cap > 0 && cap <= 200)) {
+      showProblem("Give the run a cap between $1 and $200.");
+      return;
+    }
+    var who = doc.company ? doc.company + "'s" : "this";
+    var ok = window.confirm(
+      "Run " + who + " study?\n\nThe delivery agent starts it on your Mac the next time the Mac is " +
+      "awake, and stops it if it reaches $" + cap + " of your Anthropic API credit."
+    );
+    if (!ok) { load(); return; }
+    var now = new Date().toISOString();
+    setDocStatus(doc, { status: "approved", cap_usd: cap, approved_at: now });
+  }
+
+  function planLine(doc) {
+    var cap = doc.cap_usd ? "cap $" + Number(doc.cap_usd) : "";
+    if (doc.status === "approved") return ["approved " + when(doc.approved_at), cap, "starts when your Mac is awake"];
+    if (doc.status === "running") return ["running", cap];
+    if (doc.status === "ready") return ["ready: hand-check it, then send the draft"];
+    return [];
+  }
+
+  function approveForm(doc) {
+    var form = el("form", "ops-approve");
+    var label = el("label", null, "Cap $");
+    var input = el("input");
+    input.type = "number";
+    input.min = "1";
+    input.max = "200";
+    input.step = "1";
+    input.value = String(DEFAULT_CAP);
+    input.setAttribute("aria-label", "Cost cap in US dollars for " + doc.title);
+    label.appendChild(input);
+    var button = el("button", null, "Approve run");
+    button.type = "submit";
+    form.appendChild(label);
+    form.appendChild(button);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      approve(doc, input.value);
+    });
+    return form;
+  }
 
   function renderDocs(d) {
     var box = clear($("docs"));
@@ -561,19 +621,25 @@
       var row = el("div", "ops-row ops-doc");
       var left = el("div");
       left.appendChild(isHttps(doc.url) ? link(doc.url, doc.title) : el("span", null, doc.title));
-      left.appendChild(el("span", "kind", [doc.kind, doc.company].filter(Boolean).join(" · ")));
+      var plan = doc.kind === "plan";
+      var facts = [doc.kind, doc.company].concat(plan ? planLine(doc) : []);
+      left.appendChild(el("span", "kind", facts.filter(Boolean).join(" · ")));
+      if (plan && doc.status === "draft") left.appendChild(approveForm(doc));
       row.appendChild(left);
       var select = el("select", STATUS_CLASS[doc.status] || "");
       select.setAttribute("aria-label", "Status of " + doc.title);
-      STATUSES.forEach(function (s) {
+      (plan ? PLAN_STATUSES : STATUSES).forEach(function (s) {
         var o = el("option", null, s);
         o.value = s;
         if (s === doc.status) o.selected = true;
         select.appendChild(o);
       });
       select.addEventListener("change", function () {
-        sb.from("ops_documents").update({ status: select.value, updated_at: new Date().toISOString() }).eq("id", doc.id)
-          .then(function (r) { if (r.error) showProblem("Couldn't change that status: " + r.error.message); load(); });
+        if (plan && select.value === "approved") {
+          approve(doc, doc.cap_usd || DEFAULT_CAP);
+          return;
+        }
+        setDocStatus(doc, { status: select.value });
       });
       row.appendChild(select);
       box.appendChild(row);
