@@ -134,7 +134,10 @@
         .order("created_at", { ascending: false }).limit(150),
       sb.from("ops_documents").select("*").order("updated_at", { ascending: false }).limit(40),
       sb.from("ops_pipeline").select("*").order("at", { ascending: false }).limit(1),
-      sb.rpc("ops_traffic", { p_tz: TZ })
+      sb.rpc("ops_traffic", { p_tz: TZ }),
+      // Contact-form applications, as the reply watcher reports them.
+      sb.from("ops_events").select("id,at,text,link").eq("kind", "contact")
+        .order("at", { ascending: false }).limit(20)
     ]).then(function (res) {
       var failed = res.filter(function (r) { return r.error; });
       showProblem(failed.length ? "Some panels couldn't load (" + failed[0].error.message + "). Trying again in a minute." : "");
@@ -147,6 +150,7 @@
         docs: res[5].data || [],
         pipe: (res[6].data || [])[0] || null,
         traffic: res[7].data || null,
+        applications: res[8].data || [],
         at: new Date()
       };
       render();
@@ -197,6 +201,7 @@
     renderPipeline(d);
     renderTodos(d);
     renderTraffic(d);
+    renderContact(d);
     renderDocs(d);
     renderLinks(d);
   }
@@ -322,7 +327,7 @@
   }
 
   function kindClass(kind) {
-    if (/^(reply|replied|paid|call)/.test(kind)) return "is-ok";
+    if (/^(reply|replied|paid|call|contact)/.test(kind)) return "is-ok";
     if (/^(bounce|error|fail)/.test(kind)) return "is-bad";
     if (/^(follow|late|warn)/.test(kind)) return "is-warn";
     return "";
@@ -546,6 +551,37 @@
     box.appendChild(countList("Pages", t.pages));
     box.appendChild(countList("Came from", t.referrers));
     box.appendChild(countList("Countries", t.countries, function (c) { return country(c) || c; }));
+  }
+
+  // Who looks at the contact page, and who applies through it. Applications come from the
+  // reply watcher, which reads each form email within the hour and drafts the answer.
+  function renderContact(d) {
+    var box = clear($("contact"));
+    var t = d.traffic || {};
+    var weekAgo = Date.now() - 7 * 864e5;
+    var recent = d.applications.filter(function (a) { return new Date(a.at).getTime() >= weekAgo; });
+    var top = el("div", "ops-traffic-top");
+    var left = el("div");
+    left.appendChild(el("div", "n", num(t.contact)));
+    left.appendChild(el("div", "ops-tag", num(t.contact) === 1 ? "view" : "views"));
+    var right = el("div");
+    right.style.textAlign = "right";
+    right.appendChild(el("div", "n" + (recent.length ? " hot" : ""), recent.length));
+    right.appendChild(el("div", "ops-tag", recent.length === 1 ? "application" : "applications"));
+    top.appendChild(left);
+    top.appendChild(right);
+    box.appendChild(top);
+    if (!d.applications.length) {
+      box.appendChild(empty("No applications yet. Each one shows up here within the hour, with a reply drafted in Gmail."));
+      return;
+    }
+    box.appendChild(el("div", "ops-list-h", "Latest applications"));
+    d.applications.slice(0, 3).forEach(function (a) {
+      var row = el("div", "ops-row ops-count");
+      row.appendChild(isHttps(a.link) ? link(a.link, a.text) : el("span", null, a.text));
+      row.appendChild(el("span", "ops-mono ops-dim", when(a.at)));
+      box.appendChild(row);
+    });
   }
 
   var STATUSES = ["draft", "sent", "signed", "paid", "void"];
