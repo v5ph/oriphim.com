@@ -56,7 +56,7 @@
       for (const [field, label] of Object.entries(config[form.dataset.questions] || {})) {
         if (fields[field]) lines.push(`${label}: ${fields[field]}`);
       }
-      const subject = `${fields.interest || 'Groundwork'}: ${fields.company || ''}`;
+      const subject = `${fields.interest || 'Contact'}: ${fields.company || ''}`;
       window.location.href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
       status.replaceChildren(
         'We could not send that from here, so your email app should open with the request filled in. Just press send. If nothing opened, email ',

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact | Oriphim</title>
-<meta name="description" content="Bring Ori a hard problem. Apply for your first Groundwork, free: simulation that checks itself, with an Evidence Pack anyone can rerun.">
+<meta name="description" content="Talk to Oriphim about Enterprise, plans, or anything else about Ori.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://oriphim.com/contact">
 <meta name="theme-color" content="#120d0e">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Oriphim">
 <meta property="og:title" content="Contact | Oriphim">
-<meta property="og:description" content="Bring Ori a hard problem. Apply for your first Groundwork, free: simulation that checks itself, with an Evidence Pack anyone can rerun.">
+<meta property="og:description" content="Talk to Oriphim about Enterprise, plans, or anything else about Ori.">
 <meta property="og:url" content="https://oriphim.com/contact">
 <meta property="og:image" content="https://oriphim.com/assets/oriphim-og.png">
 <meta property="og:image:width" content="2400">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Oriphim - Simulation that can be defended. Verification, validation, explicit limits.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contact | Oriphim">
-<meta name="twitter:description" content="Bring Ori a hard problem. Apply for your first Groundwork, free: simulation that checks itself, with an Evidence Pack anyone can rerun.">
+<meta name="twitter:description" content="Talk to Oriphim about Enterprise, plans, or anything else about Ori.">
 <meta name="twitter:image" content="https://oriphim.com/assets/oriphim-og.png">
 <link rel="icon" type="image/svg+xml" sizes="16x16" href="/assets/favicon-16.svg?v=6">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon-adaptive.svg?v=6">
@@ -53,7 +53,7 @@
     <h1>Bring a hard problem.</h1>
   </header>
   <section class="contact-single" aria-labelledby="verification-title">
-    <h2 id="verification-title">Apply for your first Groundwork</h2>
+    <h2 id="verification-title">Talk to us</h2>
     <form id="contact-form" data-questions="contactQuestions">
       <div class="field-pair">
         <label for="contact-name">Name<input id="contact-name" name="name" autocomplete="name" required maxlength="120"></label>
@@ -89,23 +89,23 @@
         </select></label>
         <label for="contact-interest">Interested in<select id="contact-interest" name="interest" required>
           <option value="" disabled selected>Choose one</option>
-          <option>My first Groundwork</option>
-          <option>Partner: ongoing work with us</option>
-          <option>Team: Ori for my company</option>
-          <option>Checking someone else&rsquo;s work</option>
+          <option>Enterprise: Ori for my company</option>
+          <option>Maker or Team: a question about plans</option>
+          <option>Something else</option>
         </select></label>
       </div>
-      <label for="contact-work" data-show-when="interest=Partner: ongoing work with us" hidden>What would you want from us?<select id="contact-work" name="work" disabled>
+      <label for="contact-work" data-show-when="interest=Enterprise: Ori for my company" hidden>What do you need most?<select id="contact-work" name="work" disabled>
         <option value="" selected>Choose one (optional)</option>
-        <option>Regular checks on our model</option>
-        <option>Work for a raise, grant or build</option>
-        <option>Ori set up for our team</option>
+        <option>Support and onboarding</option>
+        <option>Run on our own cloud or on-prem</option>
+        <option>SSO and audit trails</option>
+        <option>Volume pricing</option>
         <option>Something else</option>
       </select></label>
-      <label for="contact-brief">What are you working on, and what question does it rest on?<textarea id="contact-brief" name="description" required maxlength="1500" rows="3" placeholder="Your model, your notes, or the paper you're building on, and the result you need to rely on. A sentence is enough."></textarea></label>
+      <label for="contact-brief">What are you building, and what do you need from Ori?<textarea id="contact-brief" name="description" required maxlength="1500" rows="3" placeholder="The part or system, the physics involved, and how many people would use Ori. A sentence is enough."></textarea></label>
       <div class="contact-hp" aria-hidden="true"><label>Leave this field empty<input name="hp_extra" tabindex="-1" autocomplete="off"></label></div>
       <div class="contact-turnstile" data-turnstile></div>
-      <div class="contact-submit"><button type="submit">Send application <span aria-hidden="true">↗</span></button><p>One free Groundwork per company or lab. We take on a few a week. We reply within two business days. Prefer email? <a href="mailto:hello@oriphim.com">hello@oriphim.com</a></p></div>
+      <div class="contact-submit"><button type="submit">Send <span aria-hidden="true">↗</span></button><p>We reply within two business days. Prefer email? <a href="mailto:hello@oriphim.com">hello@oriphim.com</a></p></div>
       <p class="contact-status" role="status" aria-live="polite"></p>
     </form>
   </section>
@@ -115,15 +115,15 @@
 <script src="/assets/contact-config.js"></script>
 <script src="/assets/contact.js"></script>
 <script>
-// /contact?interest=team (or partner, groundwork) arrives with that choice already made.
+// /contact?interest=enterprise (or plans) arrives with that choice already made.
 (function () {
-  var wanted = { team: "Team: Ori for my company", partner: "Partner: ongoing work with us", groundwork: "My first Groundwork" }[new URLSearchParams(location.search).get("interest")];
+  var wanted = { enterprise: "Enterprise: Ori for my company", plans: "Maker or Team: a question about plans" }[new URLSearchParams(location.search).get("interest")];
   var select = document.getElementById("contact-interest");
   if (!wanted || !select) return;
   for (var i = 0; i < select.options.length; i++) {
     if (select.options[i].text === wanted) { select.selectedIndex = i; break; }
   }
-  // Let the form show the questions that depend on this choice (Partner's "What would you want from us?").
+  // Let the form show the questions that depend on this choice (Enterprise's "What do you need most?").
   select.dispatchEvent(new Event("change", { bubbles: true }));
 })();
 </script>

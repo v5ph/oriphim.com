@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pricing | Groundwork | Oriphim</title>
-<meta name="description" content="Ori is free for personal and academic use; Team seats are $500 a month. Groundworks: your first quick check or standard study is free; then a quick check is $1,000, a standard study $2,500, a deep study from $5,000. Partner, ongoing work with us: priced with you, by the work you want from us.">
+<title>Pricing | Oriphim</title>
+<meta name="description" content="Ori is free for everyone, with hosted AI included and unlimited solver runs on your own machine. Maker and Team plans add more AI and cloud solver runs; Enterprise is priced with you.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://oriphim.com/pricing">
 <meta name="theme-color" content="#120d0e">
@@ -12,16 +12,16 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Oriphim">
-<meta property="og:title" content="ORIPHIM Pricing | Groundwork">
-<meta property="og:description" content="Ori is free for personal and academic use. Your first quick check or standard study is free; then from $1,000 a job, or Partner, priced with you.">
+<meta property="og:title" content="ORIPHIM Pricing">
+<meta property="og:description" content="Ori is free for everyone. Maker and Team add more AI and cloud solver runs.">
 <meta property="og:url" content="https://oriphim.com/pricing">
 <meta property="og:image" content="https://oriphim.com/assets/oriphim-og.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Oriphim - Simulation that can be defended. Verification, validation, explicit limits.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ORIPHIM Pricing | Groundwork">
-<meta name="twitter:description" content="Ori is free for personal and academic use. Your first quick check or standard study is free; then from $1,000 a job, or Partner, priced with you.">
+<meta name="twitter:title" content="ORIPHIM Pricing">
+<meta name="twitter:description" content="Ori is free for everyone. Maker and Team add more AI and cloud solver runs.">
 <meta name="twitter:image" content="https://oriphim.com/assets/oriphim-og.png">
 <link rel="icon" type="image/svg+xml" sizes="16x16" href="/assets/favicon-16.svg?v=6">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon-adaptive.svg?v=6">
@@ -41,11 +41,9 @@
   "url": "https://oriphim.com/pricing",
   "description": "Ori is software your team runs: give it a paper, a dataset or a model, and it derives the governing equations, builds and runs the model on your own hardware, and stress-tests the result.",
   "offers": [
-    { "@type": "Offer", "name": "Ori for personal and academic use", "price": "0.00", "priceCurrency": "USD", "url": "https://oriphim.com/pricing" },
-    { "@type": "Offer", "name": "First Groundwork", "price": "0.00", "priceCurrency": "USD", "url": "https://oriphim.com/pricing" },
-    { "@type": "Offer", "name": "Quick check", "price": "1000.00", "priceCurrency": "USD", "url": "https://oriphim.com/pricing" },
-    { "@type": "Offer", "name": "Standard study", "price": "2500.00", "priceCurrency": "USD", "url": "https://oriphim.com/pricing" },
-    { "@type": "Offer", "name": "Team seat, per month", "price": "500.00", "priceCurrency": "USD", "url": "https://oriphim.com/pricing" }
+    { "@type": "Offer", "name": "Ori Free", "price": "0.00", "priceCurrency": "USD", "url": "https://oriphim.com/pricing" },
+    { "@type": "Offer", "name": "Maker, per month", "price": "20.00", "priceCurrency": "USD", "url": "https://oriphim.com/pricing" },
+    { "@type": "Offer", "name": "Team, per seat per month", "price": "100.00", "priceCurrency": "USD", "url": "https://oriphim.com/pricing" }
   ],
   "publisher": { "@id": "https://oriphim.com/#organization" }
 }
@@ -226,6 +224,15 @@
   .plan-grid + .anchor-line{margin-top:24px;}
   .price-cta .annual-link{display:block;width:100%;margin-top:12px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;color:var(--ink-soft);text-underline-offset:3px;}
   .price-cta .annual-link:hover{color:var(--ink);}
+
+  /* Four tiers (2026-12-10): Free, Maker, Team, Enterprise. */
+  .tiers-4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1180px;}
+  .tiers-4 .step-card{padding:26px 24px 24px;}
+  .tiers-4 .price-amount{font-size:38px;}
+  .tiers-4 .price-features li{font-size:13.5px;}
+  .tiers-4 + .anchor-line{max-width:1180px;text-align:center;}
+  @media(max-width:1080px){.tiers-4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;}}
+  @media(max-width:620px){.tiers-4{grid-template-columns:1fr;max-width:460px;}}
 </style>
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <link rel="stylesheet" href="/assets/page-menu.css">
@@ -252,90 +259,92 @@
     <div class="wrap">
       <div class="hero-top">
         <h1>Pricing</h1>
-        <p class="lede">Start with a free Groundwork. Then we keep checking your work, or your team runs <span class="ori-word">Ori</span> itself.</p>
+        <p class="lede"><span class="ori-word">Ori</span> is free. Pay when you need more AI or bigger runs.</p>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="steps-grid plan-grid">
+      <div class="steps-grid plan-grid tiers-4">
         <div class="price-card step-card">
           <div class="step-num">Start here</div>
-          <div class="price-name">Groundwork</div>
-          <div class="price-amount-row"><span class="price-amount">Free</span></div>
-          <p class="sub-price">your first quick check or standard study</p>
-          <p class="price-tag">One question, done with you, at a fixed price agreed before we start:</p>
-          <ul class="size-list">
-            <li><span>Quick check<small>1 day</small></span><b>$1,000</b></li>
-            <li><span>Standard study<small>about 3 days</small></span><b>$2,500</b></li>
-            <li><span>Deep study<small>1&ndash;2 weeks</small></span><b><small>from</small> $5,000</b></li>
-          </ul>
-          <p class="fine-line">You get a folder that reruns without <span class="ori-word">Ori</span> and an Evidence Pack, checked by a team outside your company. Plus a 30-day Team seat.</p>
-          <div class="price-cta"><a href="/contact#verification-title" class="btn">Apply for a free Groundwork</a></div>
-        </div>
-        <div class="price-card step-card">
-          <div class="step-num">Ongoing</div>
-          <div class="price-name">Partner</div>
-          <div class="price-amount-row"><span class="price-amount">Custom</span></div>
-          <p class="sub-price">Priced with you, by the work you want from us</p>
-          <p class="sub-price"><b>Discounted</b> for our first 5 customers of 2027</p>
-          <p class="price-tag">Oriphim works alongside your team, on what you need checked or built.</p>
+          <div class="price-name">Free</div>
+          <div class="price-amount-row"><span class="price-amount">$0</span></div>
+          <p class="sub-price">No key, no card</p>
           <ul class="price-features">
-            <li>Regular checks, with your Evidence Pack kept current as your model changes</li>
-            <li>Work for a raise, a grant or a build, ready for investors and reviewers</li>
-            <li>Team seats for your people</li>
-            <li>Priority turnaround and a direct line to us</li>
+            <li><span class="ori-word">Ori</span> in your terminal</li>
+            <li>Hosted AI, a monthly allowance</li>
+            <li>Unlimited solver runs on your own machine</li>
           </ul>
-          <div class="price-cta"><a href="/contact?interest=partner#verification-title" class="btn-outline">Talk to us</a></div>
+          <div class="price-cta"><a href="/download" class="btn">Install&nbsp;<span class="ori-word">Ori</span></a></div>
         </div>
         <div class="price-card step-card">
-          <div class="step-num">Run it yourself</div>
+          <div class="step-num">For makers</div>
+          <div class="price-name">Maker</div>
+          <div class="price-amount-row"><span class="price-amount">$20</span><span class="price-per">/ month</span></div>
+          <p class="sub-price">Everything in Free, plus</p>
+          <ul class="price-features">
+            <li>A larger AI allowance</li>
+            <li>Cloud solver runs for the overnight 3D jobs a laptop can&rsquo;t do</li>
+            <li>Top up at usage rates when you need more</li>
+          </ul>
+          <div class="price-cta"><a href="/?auth=sign-in" class="btn-outline">Join the waitlist</a></div>
+        </div>
+        <div class="price-card step-card">
+          <div class="step-num">For small teams</div>
           <div class="price-name">Team</div>
-          <div class="price-amount-row"><span class="price-amount">$500</span><span class="price-per">/ seat / month</span></div>
-          <p class="sub-price"><b>Annual:</b> pay for 10 months, get 12</p>
-          <p class="price-tag">Your team runs <span class="ori-word">Ori</span> on its own work, one seat per person. Start with one and add more as you grow. Model use runs on your own Anthropic key and Anthropic bills you for it. Shared projects and evidence links are on the way.</p>
-          <!-- Stripe live-mode payment links for Ori Team, both with an adjustable seat count. -->
-          <div class="price-cta"><a href="https://buy.stripe.com/fZu9AM6VqbKegNI8tFf7i00" class="btn-outline">Get seats</a><a href="https://buy.stripe.com/fZu28k3Jeg0uapkbFRf7i01" class="annual-link">Or pay annually &rarr;</a></div>
+          <div class="price-amount-row"><span class="price-amount">$100</span><span class="price-per">/ seat / month</span></div>
+          <p class="sub-price">Same price for any team size</p>
+          <ul class="price-features">
+            <li>More AI and bigger cloud runs</li>
+            <li>Shared models and projects</li>
+            <li>One bill for the team</li>
+          </ul>
+          <div class="price-cta"><a href="/?auth=sign-in" class="btn-outline">Join the waitlist</a></div>
+        </div>
+        <div class="price-card step-card">
+          <div class="step-num">For companies</div>
+          <div class="price-name">Enterprise</div>
+          <div class="price-amount-row"><span class="price-amount">Custom</span></div>
+          <p class="sub-price">Team, plus</p>
+          <ul class="price-features">
+            <li>Support with agreed response times, and onboarding</li>
+            <li>Run on your own cloud or on-prem</li>
+            <li>SSO, audit trails, invoicing</li>
+            <li>Volume pricing</li>
+          </ul>
+          <div class="price-cta"><a href="/contact?interest=enterprise" class="btn-outline">Talk to us</a></div>
         </div>
       </div>
-      <p class="anchor-line">Free for personal and academic use: install <span class="ori-word">Ori</span> and connect your own Anthropic key. <a href="/download" class="link-inline">Install&nbsp;&rarr;</a></p>
-      <p class="billing-line"><b>Annual</b> billing for Team: pay for 10 months, get 12.</p>
+      <p class="anchor-line">Have your own Anthropic key? Use it on any plan. Your plan&rsquo;s usage then goes to cloud solver runs.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap details-wrap">
-      <details class="faq-item"><summary>Why is the first Groundwork free?</summary>
-        <p>Because the fastest way to see what <span class="ori-word">Ori</span> does is to watch it work on your own problem. We take on a few a week, one per company or lab, for a quick check or a standard study that <span class="ori-word">Ori</span> can run. Before we start, we agree what a good result looks like and the date it&rsquo;s due, and we book the conversation about what comes next.</p>
+      <details class="faq-item"><summary>What runs on my machine, and what runs in the cloud?</summary>
+        <p>Solvers run on your machine by default, free and unlimited, on every plan. <span class="ori-word">Ori</span>&rsquo;s AI runs hosted. Maker and Team add cloud solver runs for jobs too big for a laptop, like a full 3D flow run overnight.</p>
       </details>
-      <details class="faq-item"><summary>What&rsquo;s in an Evidence Pack?</summary>
-        <p>The answer; exactly what was run; the review by the Sceptic, a second agent that sets its checks before the run and reviews the work after; and a limits file listing what <span class="ori-word">Ori</span> assumed, what it didn&rsquo;t model, and what it didn&rsquo;t test.</p>
-        <p>It isn&rsquo;t a fixed checklist, and it never says a model is correct. Anyone with the folder can rerun it and get the same numbers. The judgment stays with your team.</p>
+      <details class="faq-item"><summary>What happens when the free allowance runs out?</summary>
+        <p>The free tier shares one monthly pool. If so many people use <span class="ori-word">Ori</span> that it runs out, <span class="ori-word">Ori</span> tells you when it resets. Until then you can move to Maker or use your own Anthropic key.</p>
       </details>
-      <details class="faq-item"><summary>What if Ori can&rsquo;t run my problem?</summary>
-        <p>We find that out in a free 30-minute call, before you pay anything. If your question is outside what <span class="ori-word">Ori</span> runs today, we&rsquo;ll tell you plainly, and what would be needed to get there.</p>
-      </details>
-      <details class="faq-item"><summary>Is it worth it?</summary>
-        <p>Compare it with what rides on the result. If a raise, a grant or a build depends on a model nobody has stress-tested, a Groundwork costs less than a week&rsquo;s delay.</p>
-        <p>Hiring a physicist costs roughly $20,000 a month and usually takes two months or more. <span class="ori-word">Ori</span> doesn&rsquo;t replace that person. It lets the people you already have rebuild, run and stress-test a model in days, and hand others something they can rerun.</p>
+      <details class="faq-item"><summary>Can I use my own Anthropic key?</summary>
+        <p>Yes, on any plan, never required. Requests then go straight from your computer to Anthropic and Anthropic bills you for them. Your plan still covers cloud solver runs and team features.</p>
       </details>
       <details class="faq-item" id="data"><summary>Where does my data go?</summary>
-        <p><b>When you run <span class="ori-word">Ori</span>, your experiments run on your machine.</b> Code, simulations and results are written to a folder on your computer. We don&rsquo;t run them on our servers.</p>
+        <p><b>Your experiments run on your machine.</b> Code, simulations and results are written to a folder on your computer. Cloud solver runs, when you choose them, run on our servers and the results come back to that folder.</p>
         <p><b><span class="ori-word">Ori</span> thinks with Claude.</b> To plan, write code and review results, <span class="ori-word">Ori</span> sends what it&rsquo;s working on to Claude, Anthropic&rsquo;s AI model: your messages, and the parts of your papers, notes, code and data that it reads. Under <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" class="link-inline" target="_blank" rel="noopener noreferrer">Anthropic&rsquo;s commercial terms</a>, this isn&rsquo;t used to train their models, and Anthropic keeps it for up to 30 days to detect misuse.</p>
-        <p><b>With your own Anthropic key,</b> requests go straight from your computer to Anthropic, under your own agreement with them. That includes zero data retention if your organisation has it. Nothing passes through us.</p>
-        <p><b>When our hosted model opens,</b> its requests will pass through our server on the way to Anthropic. We&rsquo;ll record how many tokens each request used, so we can bill you, and won&rsquo;t store what you sent.</p>
+        <p><b>Hosted AI</b> passes through our server on the way to Anthropic. We record how many tokens each request used, so we can count your allowance and bill you, and don&rsquo;t store what you sent.</p>
+        <p><b>With your own Anthropic key,</b> requests go straight from your computer to Anthropic, under your own agreement with them. Nothing passes through us.</p>
         <p><b>Web lookups.</b> When <span class="ori-word">Ori</span> looks up a method, constant or reference result, its search terms leave your machine and can describe what you&rsquo;re working on. For a sensitive project, tell <span class="ori-word">Ori</span> not to search.</p>
-        <p><b>Groundwork.</b> We run the work on our own machine, from files you share with us, and hand you the folder. We use your files only for that Groundwork and delete them within 30 days of delivery, unless you ask us to keep them. We&rsquo;ll sign an NDA if you want one.</p>
         <p><b>Your account.</b> If you create an account, we keep your email. Stripe handles payments, and we never see your card.</p>
         <p>The full privacy notice is at <a href="/terms#privacy" class="link-inline">oriphim.com/terms</a>.</p>
       </details>
       <details class="faq-item"><summary>Terms</summary>
-        <p><b>Licence.</b> <span class="ori-word">Ori</span> is free for personal use, for students, and for research at universities and non-profit labs. Using it for a company&rsquo;s work needs a Team seat for each person who runs it. On Partner, seats are set in your agreement.</p>
-        <p><b>Billing.</b> Groundworks and Partner are invoiced. Partner is priced in your agreement and, unless it says otherwise, billed monthly and can be cancelled anytime. On Partner, seats are added to your Partner invoice. Team is a subscription: each company picks monthly or annual billing for its whole team. Seats added during an annual term are charged for the months left until renewal, and seats removed come off at renewal. Annual plans are paid upfront: pay for 10 months, get 12. Compute or model costs over about $50 for a Groundwork are passed through at cost, and stated in the quote.</p>
-        <p><b>Founding discount.</b> Partner is discounted for our first 5 customers of 2027, for the period stated in their agreement. In return, we ask for a short case study and a 15-minute call each month about what to improve.</p>
+        <p><b>Licence.</b> <span class="ori-word">Ori</span> is free for everyone, for any work, personal or commercial.</p>
+        <p><b>Billing.</b> Maker and Team are monthly subscriptions you can cancel anytime. Team is billed per seat, at the same price for any team size. Usage past your plan is billed at usage rates. Enterprise is priced in your agreement and invoiced.</p>
         <p><b>What you keep.</b> Every project folder is standalone code that reruns without <span class="ori-word">Ori</span>, even if you stop.</p>
-        <p><b>Where the numbers come from.</b> Physicist pay is the BLS May 2025 median for SOC 19-2012 (reported via WageDex; confirm on bls.gov). The 70% wage share is BLS Employer Costs for Employee Compensation, December 2025, private industry. Hiring time is from a recruiter source (Paraform) and is indicative only.</p>
       </details>
     </div>
   </section>
@@ -344,9 +353,9 @@
     <canvas class="topo-canvas" data-topo-map aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="eyebrow">Where everyone starts</div>
-      <h2>Your first Groundwork is free.</h2>
+      <h2>Discover today free with <span class="ori-word">Ori</span></h2>
       <div class="cta-row-band">
-        <a href="/contact#verification-title" class="btn">Apply for a free Groundwork</a>
+        <a href="/download" class="btn">Install&nbsp;<span class="ori-word">Ori</span></a>
       </div>
     </div>
   </section>

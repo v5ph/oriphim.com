@@ -107,7 +107,7 @@ function notification(fields, env) {
     to: recipients(env),
     reply_to: fields.email,
     subject: `${fields.interest}: ${fields.company}`.slice(0, 150),
-    text: `New application from the contact page.\n\n${lines.join('\n')}\n\nWork and question:\n${fields.description}\n`
+    text: `New message from the contact page.\n\n${lines.join('\n')}\n\nWork and question:\n${fields.description}\n`
   };
 }
 
@@ -117,12 +117,12 @@ function confirmation(fields, env) {
   const text = [
     `Hi ${first},`,
     '',
-    'Thank you for your application. We have it, and we reply within two business days.',
+    'Thank you for your message. We have it, and we reply within two business days.',
     booking ? `\nIf you would rather talk it through, you can pick a time here:\n${booking}` : '',
     '\nYou can reply to this email to add anything you forgot.',
     '\nOriphim'
   ].join('\n').replace(/\n{3,}/g, '\n\n');
-  return { from: CONFIRM_FROM, to: [fields.email], reply_to: CONFIRM_REPLY_TO, subject: 'We received your application', text };
+  return { from: CONFIRM_FROM, to: [fields.email], reply_to: CONFIRM_REPLY_TO, subject: 'We received your message', text };
 }
 
 export async function onRequestPost({ request, env }) {
