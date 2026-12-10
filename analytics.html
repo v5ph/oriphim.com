@@ -39,7 +39,13 @@
     <div class="ops-grid">
       <div class="ops-col">
         <section class="ops-panel" aria-labelledby="h-agents">
-          <div class="ops-ph"><h2 id="h-agents">Agents</h2><span id="agentsMeta"></span></div>
+          <div class="ops-ph">
+            <h2 id="h-agents">Agents</h2>
+            <div class="ops-ph-side">
+              <span id="agentsMeta"></span>
+              <button type="button" class="ops-pause" id="pauseAll" aria-pressed="false" hidden>Pause all</button>
+            </div>
+          </div>
           <div id="agents"></div>
         </section>
         <section class="ops-panel" aria-labelledby="h-feed">
@@ -63,6 +69,10 @@
         <section class="ops-panel" aria-labelledby="h-traffic">
           <div class="ops-ph"><h2 id="h-traffic">Site traffic</h2><span>Last 7 days</span></div>
           <div id="traffic"></div>
+        </section>
+        <section class="ops-panel" aria-labelledby="h-contact">
+          <div class="ops-ph"><h2 id="h-contact">Contact page</h2><span>Last 7 days</span></div>
+          <div id="contact"></div>
         </section>
         <section class="ops-panel" aria-labelledby="h-docs">
           <div class="ops-ph"><h2 id="h-docs">Documents</h2><span>NDAs &middot; plans &middot; proposals</span></div>
