@@ -6,7 +6,7 @@ const { pathToFileURL } = require('node:url');
 
 const application = {
   name: 'Ada Lovelace', email: 'ada@example.org', company: 'Analytical Engines Lab', role: 'A researcher',
-  next: 'A paper or thesis', interest: 'My first Groundwork', description: 'Does our solver converge?\nSecond line.'
+  next: 'A paper or thesis', interest: 'Maker or Team: a question about plans', description: 'Does our solver converge?\nSecond line.'
 };
 
 const post = (body, { origin = 'https://oriphim.com', raw } = {}) => new Request('https://oriphim.com/api/contact', {
@@ -89,7 +89,7 @@ const post = (body, { origin = 'https://oriphim.com', raw } = {}) => new Request
     assert.equal(calls[0].init.headers?.Authorization, undefined, 'The Resend key must not go to Turnstile');
     assert.deepEqual(notice.to, ['hello@oriphim.com', 'philv@oriphim.com']);
     assert.equal(notice.reply_to, 'ada@example.org');
-    assert.equal(notice.subject, 'My first Groundwork: Analytical Engines Lab');
+    assert.equal(notice.subject, 'Maker or Team: a question about plans: Analytical Engines Lab');
     assert.match(notice.text, /Organisation: Analytical Engines Lab/);
     assert.match(notice.text, /Work and question:\nDoes our solver converge\?\nSecond line\./);
     assert.deepEqual(confirm.to, ['ada@example.org']);
@@ -97,13 +97,13 @@ const post = (body, { origin = 'https://oriphim.com', raw } = {}) => new Request
     assert.match(confirm.text, /^Hi Ada,/);
     assert.match(confirm.text, /calendar\.app\.google\/abc/);
     assert.equal(calls.filter(c => c.url.includes('resend.com')).every(c => c.init.headers.Authorization === 'Bearer re_test'), true);
-    assert.equal(notice.text.includes('Wants from us'), false, 'No Partner line when the question was not asked');
+    assert.equal(notice.text.includes('Wants from us'), false, 'No Enterprise line when the question was not asked');
 
-    // Partner: what they want from us reaches the notification, so the price can be set on the call.
+    // Enterprise: what they need most reaches the notification, so the price can be set on the call.
     reset();
-    await onRequestPost({ request: post({ ...application, interest: 'Partner: ongoing work with us', work: 'Work for a raise, grant or build', turnstile: 'good' }), env });
-    assert.equal(emails()[0].subject, 'Partner: ongoing work with us: Analytical Engines Lab');
-    assert.match(emails()[0].text, /Interested in: Partner: ongoing work with us\nWants from us: Work for a raise, grant or build\n/);
+    await onRequestPost({ request: post({ ...application, interest: 'Enterprise: Ori for my company', work: 'Volume pricing', turnstile: 'good' }), env });
+    assert.equal(emails()[0].subject, 'Enterprise: Ori for my company: Analytical Engines Lab');
+    assert.match(emails()[0].text, /Interested in: Enterprise: Ori for my company\nWants from us: Volume pricing\n/);
 
     // Without Turnstile configured, the team is notified but no confirmation goes to the typed address.
     reset();

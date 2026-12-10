@@ -256,10 +256,10 @@
         <div class="req-card">
           <h3>Network &amp; account</h3>
           <ul>
-            <li>Your own Anthropic API key</li>
+            <li>No key needed: hosted AI is included, or use your own Anthropic key</li>
             <li>Internet for the model and updates</li>
             <li>Experiments run on your Mac, and every project is a folder that reruns without <span class="ori-word">Ori</span></li>
-            <li>A Team seat for a company&rsquo;s work (<a href="/pricing">pricing</a>)</li>
+            <li>Free for any work; paid plans add usage and cloud runs (<a href="/pricing">pricing</a>)</li>
           </ul>
         </div>
       </div>
@@ -269,11 +269,11 @@
   <section id="local-models">
     <div class="wrap account-note fade">
       <div>
-        <p class="eyebrow">Your own key</p>
-        <h2>Run Ori with your own Anthropic key.</h2>
+        <p class="eyebrow">Optional: your own key</p>
+        <h2>Or use your own Anthropic key.</h2>
       </div>
       <div>
-        <p><span class="ori-word">Ori</span> runs on Claude. Connect your own Anthropic API key and you pay Anthropic for what the model uses, with no Oriphim account. The key is checked once and kept in the macOS Keychain. It&rsquo;s free for personal use, students, and research at universities and non-profit labs; a company&rsquo;s work needs a <a href="/pricing">Team seat</a>.</p>
+        <p><span class="ori-word">Ori</span> runs on Claude, hosted by us by default. If you&rsquo;d rather, connect your own Anthropic API key: you pay Anthropic directly for what the model uses, and it works on any plan. The key is checked once and kept in the macOS Keychain.</p>
 <pre class="block"># connect your key (Ori asks for it privately)
 ori connect anthropic
 
@@ -302,8 +302,10 @@ ori model claude-sonnet-5-5</pre>
           <p>Something else is installed at <span class="inline-cmd">~/.local/bin/ori</span>. <span class="ori-word">Ori</span> will not overwrite it; move it aside and run the installer again.</p></details>
         <details><summary>An update caused a problem</summary>
           <p><span class="inline-cmd">ori rollback</span> switches back to the previous version, which is kept. <span class="inline-cmd">ori update --pin VERSION</span> stays on one version. Running experiments always finish on the version they started with.</p></details>
-        <details><summary><span class="ori-word">Ori</span> says the hosted model isn&rsquo;t available</summary>
-          <p>It isn&rsquo;t yet: for now, <span class="ori-word">Ori</span> runs on your own Anthropic key. Connect one with <span class="inline-cmd">ori connect anthropic</span>.</p></details>
+        <details><summary><span class="ori-word">Ori</span> says this month&rsquo;s free usage has run out</summary>
+          <p>The free tier shares one monthly pool, and so many people used <span class="ori-word">Ori</span> that it ran out early. <span class="ori-word">Ori</span> tells you the date it resets. Until then, move to Maker on the <a href="/pricing">pricing page</a>, or connect your own key with <span class="inline-cmd">ori connect anthropic</span>.</p></details>
+        <details><summary><span class="ori-word">Ori</span> can&rsquo;t reach the hosted model</summary>
+          <p>Check your internet connection and any proxy (<span class="inline-cmd">HTTPS_PROXY</span>), then try again. If it keeps failing, connect your own key with <span class="inline-cmd">ori connect anthropic</span> to keep working, and report it with <span class="inline-cmd">ori doctor</span>.</p></details>
         <details><summary>Reporting a problem</summary>
           <p>Run <span class="inline-cmd">ori doctor --json &gt; ori-doctor.json</span> and send it through the <a href="/contact">contact page</a> with what you did and what you saw. It describes your installation and dependencies, not your research. <span class="ori-word">Ori</span> sends no usage or research telemetry; diagnostics leave your Mac only when you send them.</p></details>
       </div>
@@ -314,10 +316,10 @@ ori model claude-sonnet-5-5</pre>
     <div class="wrap account-note fade">
       <div>
         <p class="eyebrow">Access</p>
-        <h2>Free for people, Team for companies.</h2>
+        <h2>Free for everyone.</h2>
       </div>
       <div>
-        <p>With your own Anthropic key, <span class="ori-word">Ori</span> is free for personal use, students, and research at universities and non-profit labs. Using <span class="ori-word">Ori</span> for a company&rsquo;s work needs a Team seat for each person who runs it: $500 a month, or as part of Partner.</p>
+        <p><span class="ori-word">Ori</span> is free for any work, personal or commercial, with a monthly hosted-AI allowance and unlimited solver runs on your Mac. Maker and Team add more AI and cloud solver runs; Enterprise adds support and running on your own cloud.</p>
         <div class="account-actions">
           <a href="/pricing" class="btn-primary">See pricing</a>
           <a href="/account" class="btn-outline">Your account</a>
