@@ -14,10 +14,10 @@
   var TZ = "America/Indiana/Indianapolis";
   try { TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || TZ; } catch (e) {}
   var REFRESH_MS = 60000;
-  var TABLES = ["ops_agent_runs", "ops_events", "ops_todos", "ops_documents", "ops_pipeline", "site_visits"];
+  var TABLES = ["ops_agent_runs", "ops_events", "ops_todos", "ops_documents", "ops_pipeline", "site_visits", "ops_pause"];
   var GMAIL_DRAFTS = "https://mail.google.com/mail/?authuser=philv@oriphim.com#drafts";
 
-  var state = { data: null, loading: false, again: false, timer: null, open: {} };
+  var state = { data: null, loading: false, again: false, timer: null, open: {}, pausing: false };
 
   /* ---------------------------------------------------------------- helpers */
   function $(id) { return document.getElementById(id); }
@@ -137,7 +137,9 @@
       sb.rpc("ops_traffic", { p_tz: TZ }),
       // Contact-form applications, as the reply watcher reports them.
       sb.from("ops_events").select("id,at,text,link").eq("kind", "contact")
-        .order("at", { ascending: false }).limit(20)
+        .order("at", { ascending: false }).limit(20),
+      // The "Pause all" switch the agents check before each run.
+      sb.from("ops_pause").select("paused,changed_at").maybeSingle()
     ]).then(function (res) {
       var failed = res.filter(function (r) { return r.error; });
       showProblem(failed.length ? "Some panels couldn't load (" + failed[0].error.message + "). Trying again in a minute." : "");
@@ -151,6 +153,7 @@
         pipe: (res[6].data || [])[0] || null,
         traffic: res[7].data || null,
         applications: res[8].data || [],
+        pause: res[9].data || null,
         at: new Date()
       };
       render();
@@ -212,10 +215,20 @@
     return latest;
   }
 
+  function pauseState() {
+    var p = state.data && state.data.pause;
+    return { on: !!(p && p.paused), since: p && p.changed_at ? new Date(p.changed_at) : null };
+  }
+
   function agentState(agent, run) {
+    var pause = pauseState();
+    if (pause.on && (agent.built || run)) return { cls: "is-off", label: "paused" };
     if (!run) return agent.built ? { cls: "is-off", label: "no report yet" } : { cls: "is-off", label: "not built" };
     if (run.status === "failed") return { cls: "is-bad", label: "failed" };
-    if (run.next_run_at && Date.now() > new Date(run.next_run_at).getTime() + 2 * 3600e3) {
+    // Runs skipped while paused aren't late: give each agent a day after a resume to run again.
+    var resumed = !pause.on && pause.since && new Date(run.finished_at) < pause.since &&
+      Date.now() < pause.since.getTime() + 26 * 3600e3;
+    if (!resumed && run.next_run_at && Date.now() > new Date(run.next_run_at).getTime() + 2 * 3600e3) {
       return { cls: "is-warn", label: "late" };
     }
     if (run.status === "partial") return { cls: "is-warn", label: "partial" };
@@ -250,6 +263,12 @@
       ? "Today: " + parts.join(", ").replace(/, ([^,]*)$/, " and $1") + "."
       : "Nothing needs you right now.";
 
+    var pause = pauseState();
+    if (pause.on) {
+      var head = "Agents paused" + (pause.since ? " since " + when(pause.since) : "");
+      $("todaySub").textContent = head.replace(/\.?$/, ".") + " Nothing new runs until you resume. " + sentence;
+      return;
+    }
     var latest = latestRuns(d.runs);
     var built = d.agents.filter(function (a) { return a.built; });
     var late = built.filter(function (a) {
@@ -295,7 +314,11 @@
     if (!list.length) { box.appendChild(empty("No agents yet.")); return; }
 
     var built = list.filter(function (a) { return a.built || latest[a.key]; }).length;
-    $("agentsMeta").textContent = built + " running · " + (list.length - built) + " planned";
+    var pause = pauseState();
+    $("agentsMeta").textContent = pause.on
+      ? "paused" + (pause.since ? " since " + when(pause.since) : "")
+      : built + " running · " + (list.length - built) + " planned";
+    renderPauseButton(pause);
 
     list.forEach(function (a) {
       var run = latest[a.key];
@@ -323,6 +346,36 @@
         });
       }
       box.appendChild(row);
+    });
+  }
+
+  // "Pause all": every agent checks this switch before it starts a run and stops if it's on.
+  function renderPauseButton(pause) {
+    var button = $("pauseAll");
+    if (state.pausing) return;
+    button.hidden = false;
+    button.disabled = false;
+    button.textContent = pause.on ? "Resume all" : "Pause all";
+    button.setAttribute("aria-pressed", pause.on ? "true" : "false");
+    button.title = pause.on
+      ? "Let the agents run again from their next scheduled time"
+      : "Stop every agent at the start of its next run. A run already going finishes.";
+  }
+
+  function setPause(on) {
+    var button = $("pauseAll");
+    state.pausing = true;
+    button.disabled = true;
+    button.textContent = on ? "Pausing…" : "Resuming…";
+    sb.rpc("ops_set_pause", { p_paused: on }).then(function (r) {
+      state.pausing = false;
+      if (r.error) {
+        showProblem("Couldn't " + (on ? "pause" : "resume") + " the agents: " + r.error.message);
+      } else if (state.data && r.data) {
+        state.data.pause = r.data;
+      }
+      render();
+      load();
     });
   }
 
@@ -694,6 +747,10 @@
 
   /* ---------------------------------------------------------------- actions */
   function wire() {
+    $("pauseAll").addEventListener("click", function () {
+      if (!state.data || state.pausing) return;
+      setPause(!pauseState().on);
+    });
     $("todoForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var input = $("todoText");
